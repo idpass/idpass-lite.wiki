@@ -1,7 +1,7 @@
 ### ctypes
 Python2 still works. However, python3 is used in this documentation. 
 
-A python `ctypes` mapping of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to compile `api.proto` by:
+A python `ctypes` mapping of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to compile `api.proto` first by:
 
 ```bash
 pip3 uninstall protobuf python3-protobuf
