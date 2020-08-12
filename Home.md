@@ -45,7 +45,7 @@ void initialize_snippet()
     void* context = idpass_lite_init(keysetbuf.data(), keysetbuf.size(), nullptr, 0);
 }
 ```
-The *deserialization* part is not shown in the above snippet as it happens inside the `idpass_lite_init` function. The de-serialization part shall re-construct the exact `api::KeySet` object instance within the library.  
+The *deserialization* part is not shown in the above snippet as it happens inside the `idpass_lite_init` function. 
 
 The `idpass.h` header file exposes a `C` API. However, the internal implementation uses `C++` due to the following:
 - Google's protocol buffers is natively in `C++`
