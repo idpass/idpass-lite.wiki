@@ -23,4 +23,8 @@ void initialize_snippet()
 }
 ```
 
-The `idpass.h` header file exposes a `C` API. However, the internal implementation uses `C++` because Google's protocol buffers is in `C++`.   
+The `idpass.h` header file exposes a `C` API. However, the internal implementation uses `C++` due to the following:
+- Google's protocol buffers is natively in `C++`
+- Dlib is purely in `C++`
+
+   
