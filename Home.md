@@ -40,7 +40,7 @@ void initialize_snippet()
     keyset.SerializeToArray(keysetbuf.data(), keysetbuf.size());
 
     // call the library's main initialization API
-    void* self = idpass_lite_init(keysetbuf.data(), keysetbuf.size(), nullptr, 0);
+    void* context = idpass_lite_init(keysetbuf.data(), keysetbuf.size(), nullptr, 0);
 }
 ```
 The *deserialization* part is not shown in the above snippet as it happens inside the `idpass_lite_init` function. The de-serialization part shall re-construct the exact `api::KeySet` object instance within the library.  
@@ -77,11 +77,11 @@ ident.SerializeToArray(identbuf.data(), identbuf.size());
 
 // call API to create IDPASSLITE card for ident
 int idcard_len;
-unsigned char* idcard = idpass_lite_create_card_with_face(self, 
+unsigned char* idcard = idpass_lite_create_card_with_face(context, 
     &idcard_len, identbuf.data(), identbuf.size());
 
 // save idcard as a QR code image
-idpass_lite_saveToBitmap(self, idcard, idcard_len, "qrcode_id.bmp");
+idpass_lite_saveToBitmap(context, idcard, idcard_len, "qrcode_id.bmp");
 ```   
 ### Using the issued IDPASSLITE card for secure transaction
 The issued **IDPASSLITE** QR code ID can be later used by the card owner for secure transaction. The ID card owner's facial biometric template (*this is not his photo*) is securely stored inside his QR code ID and forms a *bind* between the ID and its owner. Therefore, other person carrying this ID and not knowing its secret pin code shall not be able to perform a transaction using the ID. 
