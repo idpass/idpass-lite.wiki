@@ -49,8 +49,8 @@ The `idpass.h` header file exposes a `C` API. However, the internal implementati
 - Google's protocol buffers is natively in `C++`
 - Dlib is purely in `C++`
 
-### Create an IDPASS ID for a new user
-After initializing the library, the snippet below shows how to setup the identity details for a user, call an API to create an **IDPASS** card, and then saving the issued identification card as a QR code image.
+### Create an IDPASSLITE ID for a new user
+After initializing the library, the snippet below shows how to setup the identity details for a user, call an API to create an **IDPASSLITE** card, and then saving the issued identification card as a QR code image.
 
 ```c++
 // prepare protobuf object
@@ -75,7 +75,7 @@ ident.set_photo(photo.data(), photo.size());
 std::vector<unsigned char> identbuf(ident.ByteSizeLong());
 ident.SerializeToArray(identbuf.data(), identbuf.size());
 
-// call API to create IDPASS card for ident
+// call API to create IDPASSLITE card for ident
 int idcard_len;
 unsigned char* idcard = idpass_lite_create_card_with_face(self, 
     &idcard_len, identbuf.data(), identbuf.size());
@@ -83,5 +83,10 @@ unsigned char* idcard = idpass_lite_create_card_with_face(self,
 // save idcard as a QR code image
 idpass_lite_saveToBitmap(self, idcard, idcard_len, "qrcode_id.bmp");
 ```   
-### Using the issued IDPASS card for secure transaction
-The issued **IDPASS** QR code ID can be later used by the card owner for secure transaction. 
+### Using the issued IDPASSLITE card for secure transaction
+The issued **IDPASSLITE** QR code ID can be later used by the card owner for secure transaction. The ID card owner's facial biometric template (*this is not his photo*) is securely stored inside his QR code ID and forms a *bind* between the ID and its owner. Therefore, other person carrying this ID and not knowing its secret pin code shall not be able to perform a transaction using the ID. 
+
+Two types of secure transaction using the **IDPASSLITE** card ID are:
+- Doing digital signature to sign documents
+- Encryption
+
