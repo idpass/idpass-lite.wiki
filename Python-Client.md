@@ -1,5 +1,32 @@
 ### ctypes
-A python `ctypes` rendition of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. 
+A python `ctypes` rendition of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to compile `api.proto` by:
+
+```bash
+pip3 uninstall protobuf python3-protobuf
+pip3 install --upgrade protobuf
+
+cd idpass_lite
+export PATH=`pwd`/dependencies/build/desktop/bin:$PATH
+mkdir myoutdir
+protoc -I=lib/src/proto/ --python_out=myoutdir/ lib/src/proto/api.proto
+```
+The `myoutdir` folder should contain `api_pb2.py`. Give it a try first if the protobuf python compilation works:
+
+```bash
+cd myoutdir
+python3
+import api_pb2
+```
+
+If the python protobuf compilation works, then below is an example python snippet that shows how to use **ctypes** to map and call the `idpass_lite_init` function in python. The *ctypes* `find_library` method relies on the `LD_LIBRARY_PATH` environment variable set by:
+
+```bash
+cd idpass_lite
+./build.sh release
+export LD_LIBRARY_PATH=`pwd`/build/release/lib/src
+``` 
+
+Python snippet:
 
 ```python
 import ctypes
