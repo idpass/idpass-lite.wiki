@@ -61,7 +61,7 @@ std::string filename = "userphoto.jpg";
 std::ifstream photofile(filename, std::ios::binary);
 std::vector<char> photo(std::istreambuf_iterator<char>{photofile}, {});
 
-// initialize protobuf object with identity values
+// initialize protobuf object with identity details
 ident.set_surname("Doe");
 ident.set_givenname("John");
 ident.set_placeofbirth("Kibawe, Bukidnon");
