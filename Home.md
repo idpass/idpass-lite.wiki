@@ -1,4 +1,6 @@
 # Introduction
+This library and in combination with some higher-level languages such as Python or Java is used to create and issue a cryptographically secure and biometrically binding QR code identity cards. The generated QR code ID is binded to its owner via face recognition. Therefore, if another person carries and swipes this QR code ID, it will not verify. The QR code contents are cryptographically protected and digitally signed. 
+
 The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. In general terms, the library is a fusion of two functions:
 - face recognition function
 - cryptography function
