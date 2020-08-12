@@ -1,6 +1,6 @@
 ### Introduction 
 
-The API's design uses Google's protocol buffer serialization format version `3.12.3`. Structures are created, initialized, serialized and de-serialized in certain complex API calls and return values.    
+The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below a structure or object is created, initialized, serialized and de-serialized in certain complex API calls and return values.    
 
 ```c++
 #include "idpass.h"
@@ -14,16 +14,22 @@ void initialize_snippet()
     idpass_lite_generate_secret_signature_key(signaturekey, 64);
     idpass_lite_generate_encryption_key(encryptionkey, 32);
 
+    // create api::KeySet object
     api::KeySet keyset;
+ 
+    // initialize object member fields
     keyset.set_encryptionkey(encryptionkey, 32);
     keyset.set_signaturekey(signaturekey, 64);
 
+    // serialize object into byte array 
     std::vector<unsigned char> keysetbuf(keyset.ByteSizeLong());
     keyset.SerializeToArray(keysetbuf.data(), keysetbuf.size());
 
+    // call the library's main initialization API
     void* self = idpass_lite_init(keysetbuf.data(), keysetbuf.size(), nullptr, 0);
 }
 ```
+The *deserialization* part is not shown in the above snippet as it happens inside the `idpass_lite_init` function. The de-serialization part shall re-construct the exact `api::KeySet` object instance within the library.  
 
 The `idpass.h` header file exposes a `C` API. However, the internal implementation uses `C++` due to the following:
 - Google's protocol buffers is natively in `C++`
