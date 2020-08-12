@@ -5,8 +5,6 @@ The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalga
 - face recognition function
 - cryptography function
 
-In cases of further requirements and integrations wherein the library is compelled to rely on other dynamic libraries or remote procedure calls in the execution of its functions at runtime, then these composite artifacts and routes shall be cryptographically binded for integrity and versioned. 
-
 The `libidpasslite.so` library shall be digitally signed to trace it back to the sources version it was built from. For example,
 
 ```bash
