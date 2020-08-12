@@ -1,3 +1,5 @@
+### Introduction 
+
 The API's design uses Google's protocol buffer serialization format. Structures are created, initialized, serialized and de-serialized in an API call.  
 
 ```c++
@@ -27,4 +29,37 @@ The `idpass.h` header file exposes a `C` API. However, the internal implementati
 - Google's protocol buffers is natively in `C++`
 - Dlib is purely in `C++`
 
-   
+### Create an IDPASS ID for a user
+
+```c++
+// prepare protobuf object
+api::Ident ident;
+
+// take photo of user
+std::string filename = "userphoto.jpg";
+std::ifstream photofile(filename, std::ios::binary);
+std::vector<char> photo(std::istreambuf_iterator<char>{photofile}, {});
+
+// initialize protobuf object with identity values
+ident.set_surname("Doe");
+ident.set_givenname("John");
+ident.set_placeofbirth("Kibawe, Bukidnon");
+ident.set_pin("12345");
+ident.mutable_dateofbirth()->set_year(1978);
+ident.mutable_dateofbirth()->set_month(12);
+ident.mutable_dateofbirth()->set_day(17);
+ident.set_photo(photo.data(), photo.size());
+
+// serialize protobuf object into a byte array
+std::vector<unsigned char> identbuf(ident.ByteSizeLong());
+ident.SerializeToArray(identbuf.data(), identbuf.size());
+
+// call API to create IDPASS card for ident
+int idcard_len;
+unsigned char* idcard = idpass_lite_create_card_with_face(self, &idcard_len, identbuf.data(), identbuf.size());
+
+// save idcard as a QR code image
+idpass_lite_saveToBitmap(self, idcard, idcard_len, "qrcode_id.bmp");
+```   
+### Using the issued IDPASS card for secure transaction
+The issued **IDPASS** ID in the form of a QR code can be later used for secure transaction. 
