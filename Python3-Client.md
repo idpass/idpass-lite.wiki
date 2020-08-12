@@ -1,5 +1,5 @@
 ### ctypes
-Python2 still works. However, python3 is used in this documentation. While there are other ways to wrap a native `C/C++` in python, this documentation only cites *ctypes*. In many occasions, the view of an API from the perspective of a client can reveal some insights that can improve or simplify the API. 
+Python2 still works. However, python3 is used in this documentation. While there are other ways to wrap a native `C/C++` in python, this documentation only cites *ctypes*. In many occasions, the view of an API from the perspective of a client can reveal some insights that can improve or simplify the API. Suggestions are welcomed.
 
 A python `ctypes` mapping of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to compile `api.proto` by:
 
