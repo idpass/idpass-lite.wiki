@@ -61,4 +61,4 @@ def initialize_snippet():
     # call the library's main initialization API
     context = lib.idpass_lite_init((ctypes.c_ubyte*len(ks))(*ks), len(ks), None, 0)
 ```
-The above snippet took a shortcut by using `pysodium` to generate the encryption key and signature key instead of calling the library's API as was done in the `C++` snippet. 
+// TODO: map every functions in idpass.h
