@@ -17,7 +17,7 @@ lib.idpass_lite_init.argtypes = [
 
 lib.idpass_lite.restype = ctypes.c_void_p
 
-def initialization_snippet():
+def initialize_snippet():
     keyset = api_pb2.KeySet()
 
     # Taking shortcut by using pysodium library instead of
@@ -31,3 +31,6 @@ def initialization_snippet():
     # call the library's main initialization API
     context = lib.idpass_lite_init((ctypes.c_ubyte*len(ks))(*ks), len(ks), None, 0)
 ```
+The above snippet took a shortcut by using `pysodium` to generate the encryption key and signature key instead of calling the library's API to do this as illustrated in the `C++` snippet. 
+
+Using python *ctypes* takes time to getting used to. 
