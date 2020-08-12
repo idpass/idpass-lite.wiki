@@ -9,7 +9,7 @@ The `libidpasslite.so` library shall be digitally signed to trace it back to the
 
 ```bash
 strings libidpasslite.so | grep DXTRACKER
-DXTRACKER 016713b7255d62b3976a0bb6ebb294450dcb4196
+DXTRACKER 8b3fb1d1788ad52eb25a3d69f54f7877f5ef708e
 ```     
 points to the repository's commit hash from which the library was built. The *DX* prefix was from *Android* where this library initially started.
 
