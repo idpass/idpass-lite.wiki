@@ -30,6 +30,7 @@ The `idpass.h` header file exposes a `C` API. However, the internal implementati
 - Dlib is purely in `C++`
 
 ### Create an IDPASS ID for a user
+After initializing the library, the snippet below shows how to setup the identity fields for a user, call an API to create an **IDPASS** card, and then saving the issued identification card as a QR code image.
 
 ```c++
 // prepare protobuf object
@@ -56,10 +57,11 @@ ident.SerializeToArray(identbuf.data(), identbuf.size());
 
 // call API to create IDPASS card for ident
 int idcard_len;
-unsigned char* idcard = idpass_lite_create_card_with_face(self, &idcard_len, identbuf.data(), identbuf.size());
+unsigned char* idcard = idpass_lite_create_card_with_face(self, 
+    &idcard_len, identbuf.data(), identbuf.size());
 
 // save idcard as a QR code image
 idpass_lite_saveToBitmap(self, idcard, idcard_len, "qrcode_id.bmp");
 ```   
 ### Using the issued IDPASS card for secure transaction
-The issued **IDPASS** ID in the form of a QR code can be later used for secure transaction. 
+The issued **IDPASS** QR code ID can be later used by the card owner for secure transaction. 
