@@ -10,7 +10,7 @@ export PATH=`pwd`/dependencies/build/desktop/bin:$PATH
 mkdir myoutdir
 protoc -I=lib/src/proto/ --python_out=myoutdir/ lib/src/proto/api.proto
 ```
-The `myoutdir` folder should contain `api_pb2.py`. Give it a try first if the protobuf python compilation works:
+A successful `api.proto` compilation should produce `myoutdir/api_pb2.py`. Give it a try first if `api_pb2.py` works by importing it:
 
 ```bash
 cd myoutdir
@@ -18,11 +18,12 @@ python3
 import api_pb2
 ```
 
-If the python protobuf compilation works, then below is an example python snippet that shows how to use **ctypes** to map and call the `idpass_lite_init` function in python. The *ctypes* `find_library` method relies on the `LD_LIBRARY_PATH` environment variable set by:
+If the `api.proto` compilation works, then below is an example python snippet that shows how to use **ctypes** to map and call the `idpass_lite_init` function in python. The *ctypes* `find_library` method relies on the `LD_LIBRARY_PATH` environment variable set by:
 
 ```bash
 cd idpass_lite
 ./build.sh release
+
 export LD_LIBRARY_PATH=`pwd`/build/release/lib/src
 ``` 
 
@@ -58,6 +59,6 @@ def initialize_snippet():
     # call the library's main initialization API
     context = lib.idpass_lite_init((ctypes.c_ubyte*len(ks))(*ks), len(ks), None, 0)
 ```
-The above snippet took a shortcut by using `pysodium` to generate the encryption key and signature key instead of calling the library's API to do this as illustrated in the `C++` snippet. 
+The above snippet took a shortcut by using `pysodium` to generate the encryption key and signature key instead of calling the library's API as was done in the `C++` snippet. 
 
 Using python *ctypes* takes time to getting used to. 
