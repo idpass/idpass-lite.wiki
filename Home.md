@@ -47,7 +47,7 @@ void initialize_snippet()
 ```
 The *deserialization* part is not shown in the above snippet as it happens inside the `idpass_lite_init` function. 
 
-The `idpass.h` header file exposes a `C` API. However, the internal implementation uses `C++` due to the following:
+The `idpass.h` header file exposes a `C` API. However, the internal implementation leverages the use of `C++` considering that two of its major components are in `C++`. These are:
 - Google's protocol buffers is natively in `C++`
 - Dlib is purely in `C++`
 
