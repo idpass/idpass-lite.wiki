@@ -1,5 +1,3 @@
-Welcome to the idpass-lite wiki!
-
 The API's design uses Google's protocol buffer serialization format. Structures are created, initialized, serialized and de-serialized in an API call.  
 
 ```c++
