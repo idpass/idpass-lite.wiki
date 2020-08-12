@@ -1,5 +1,5 @@
 # Introduction
-The shared library `libidpasslite.so` or `idpasslite.dll` is monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. Generally speaking, the library is a fusion of two functions:
+The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. Generally speaking, the library is a fusion of two functions:
 - face recognition function
 - cryptography function
 
