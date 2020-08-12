@@ -5,7 +5,7 @@ The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalga
 
 In the event of further requirements and integrations rendering the library's physical monolithic construct no longer appropriate, then the composite artifacts should be cryptographically binded. 
 
-The `libidpasslite.so` library shall be digitally signed to trace it back to the sources version it was built. For example,
+The `libidpasslite.so` library shall be digitally signed to trace it back to the sources version it was built from. For example,
 
 ```bash
 strings libidpasslite.so | grep DXTRACKER
