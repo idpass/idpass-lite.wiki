@@ -84,7 +84,7 @@ unsigned char* idcard = idpass_lite_create_card_with_face(context,
 idpass_lite_saveToBitmap(context, idcard, idcard_len, "qrcode_id.bmp");
 ```   
 ### Using the issued IDPASSLITE card for secure transaction
-The issued **IDPASSLITE** QR code ID can be later used by the card owner for secure transaction. The ID card owner's facial biometric template (*this is not his photo*) is securely stored inside his QR code ID and forms a *bind* between the ID and its owner. Therefore, other person carrying this ID and not knowing its secret pin code shall not be able to perform a transaction using the ID. 
+The issued **IDPASSLITE** QR code ID can be later used by the card owner for secure transactions. The ID card owner's facial biometric template (*this is not his photo*) is securely stored inside his QR code ID and forms a *bind* between the ID and its owner. Therefore, other person carrying this ID and not knowing its secret pin code shall not be able to perform a transaction using the ID. 
 
 Two types of secure transaction using the **IDPASSLITE** card ID are:
 - Doing digital signature to sign documents
