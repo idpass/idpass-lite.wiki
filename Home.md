@@ -14,7 +14,7 @@ DXTRACKER 8b3fb1d1788ad52eb25a3d69f54f7877f5ef708e
 points to the repository's commit hash from which the library was built. 
 
 ### Initialize the library
-The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below shows a `C++` client side caller where an `api::KeySet` structure or object is created, initialized, serialized and de-serialized. These protobuf serialization/de-serialization pattern occurs in some API calls to supply the function parameter or from the function's return values.    
+The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below shows a `C++` client side caller where an `api::KeySet` structure or object to show the usual patterns when using protobuf.    
 
 ```c++
 #include "idpass.h"
