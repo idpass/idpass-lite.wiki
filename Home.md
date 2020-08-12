@@ -1,11 +1,11 @@
 # Introduction
 This library and in combination with some higher-level wrapping languages such as Python or Java is used to create and issue a cryptographically secure and biometrically binding QR code identity cards. The generated QR code ID is binded to its owner via face recognition. Therefore, if another person carries and swipes this QR code ID, it will not verify. The QR code contents are cryptographically protected and digitally signed. 
 
-The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. In general terms, the library is a fusion of two category of functions:
-- face recognition function
-- cryptography function
+The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. In general terms, the library is a fusion of two categories of functions:
+- facial biometric functions
+- cryptographic functions
 
-The `libidpasslite.so` library shall be digitally signed to trace it back to the sources version it was built from. For example,
+The library shall be digitally signed and trace back to the version of the sources it was built from. For example,
 
 ```bash
 strings libidpasslite.so | grep DXTRACKER
@@ -87,8 +87,8 @@ idpass_lite_saveToBitmap(context, idcard, idcard_len, "qrcode_id.bmp");
 The issued **IDPASSLITE** QR code ID can be later used by the card owner for secure transactions. The ID card owner's facial biometric template (*this is not his photo*) is securely stored inside his QR code ID and forms a *bind* between the ID and its owner. Therefore, another person carrying this ID and not knowing its secret pin code shall not be able to perform a transaction using the ID. 
 
 The two general classifications of secure transaction using the **IDPASSLITE** card ID are:
-- The card owner issuing digital signature of a piece of data
-- The card owner encrypting any piece of data
+- The card owner can digitally sign a piece of data
+- The card owner can encrypt a piece of data
 
 Each issued **IDPASSLITE** QR code ID card contains a unique [ED25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) cryptographic key. The contents of the QR code ID is securely protected with an [AEAD](https://en.wikipedia.org/wiki/Authenticated_encryption) symmetric encryption and digitally signed with the issuer's ED25519 key. 
 
