@@ -49,8 +49,8 @@ The `idpass.h` header file exposes a `C` API. However, the internal implementati
 - Google's protocol buffers is natively in `C++`
 - Dlib is purely in `C++`
 
-### Create an IDPASS ID for a user
-After initializing the library, the snippet below shows how to setup the identity fields for a user, call an API to create an **IDPASS** card, and then saving the issued identification card as a QR code image.
+### Create an IDPASS ID for a new user
+After initializing the library, the snippet below shows how to setup the identity details for a user, call an API to create an **IDPASS** card, and then saving the issued identification card as a QR code image.
 
 ```c++
 // prepare protobuf object
