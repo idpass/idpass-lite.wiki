@@ -1,6 +1,6 @@
 ### Introduction 
 
-The API's design uses Google's protocol buffer serialization format. Structures are created, initialized, serialized and de-serialized in certain complex API calls and return values.    
+The API's design uses Google's protocol buffer serialization format version `3.12.3`. Structures are created, initialized, serialized and de-serialized in certain complex API calls and return values.    
 
 ```c++
 #include "idpass.h"
