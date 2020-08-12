@@ -90,5 +90,7 @@ The two general classifications of secure transaction using the **IDPASSLITE** c
 - The card owner issuing digital signature of a piece of data
 - The card owner encrypting any piece of data
 
-Each issued **IDPASSLITE** QR code ID card contains a unique [ED25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) cryptographic key. 
+Each issued **IDPASSLITE** QR code ID card contains a unique [ED25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) cryptographic key. The contents of the QR code ID is securely protected with an [AEAD](https://en.wikipedia.org/wiki/Authenticated_encryption) symmetric encryption and digitally signed with the issuer's ED25519 key. 
+
+In addition, the library can be initialized with a list of root certificates and each created card can be supplied with a list of intermediate certificates. 
 
