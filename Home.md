@@ -14,7 +14,7 @@ DXTRACKER 8b3fb1d1788ad52eb25a3d69f54f7877f5ef708e
 points to the repository's commit hash from which the library was built. The *DX* prefix was from *Android* where this library initially started.
 
 ### Initialize the library
-The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below shows a client side caller where a structure or object is created, initialized, serialized and de-serialized in certain complex API calls and return values.    
+The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below shows a `C++` client side caller where a structure or object is created, initialized, serialized and de-serialized in certain complex API calls and return values.    
 
 ```c++
 #include "idpass.h"
