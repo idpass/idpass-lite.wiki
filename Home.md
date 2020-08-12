@@ -1,5 +1,11 @@
-### Introduction 
+# Introduction
+The shared library `libidpasslite.so` or `idpasslite.dll` is monolithic amalgamation of various existing opensource components. It is intentionally crafted to be singular and as much as possible self-contained. Generally speaking, the library is a fusion of two functions:
+- face recognition function
+- cryptography function
 
+In the event of further requirements and integrations rendering the library's physical monolithic construct no longer appropriate, then the composite artifacts should be cryptographically binded to retain this singularity.     
+
+### Initialize the library
 The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below a structure or object is created, initialized, serialized and de-serialized in certain complex API calls and return values.    
 
 ```c++
