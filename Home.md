@@ -3,7 +3,15 @@ The shared library `libidpasslite.so` or `idpasslite.dll` is a monolithic amalga
 - face recognition function
 - cryptography function
 
-In the event of further requirements and integrations rendering the library's physical monolithic construct no longer appropriate, then the composite artifacts should be cryptographically binded to retain this singularity.     
+In the event of further requirements and integrations rendering the library's physical monolithic construct no longer appropriate, then the composite artifacts should be cryptographically binded to retain this singularity. 
+
+The `libidpasslite.so` library shall be digitally signed to trace it back to the sources version it was built. For example,
+
+```bash
+strings libidpasslite.so | grep DXTRACKER
+DXTRACKER 016713b7255d62b3976a0bb6ebb294450dcb4196
+```     
+points to the repository's commit hash from which the library was built. The *DX* prefix was from *Android* where this library initially started.
 
 ### Initialize the library
 The API's design uses Google's protocol buffer serialization format version `3.12.3`. For example, in the snippet below a structure or object is created, initialized, serialized and de-serialized in certain complex API calls and return values.    
