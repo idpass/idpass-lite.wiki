@@ -19,6 +19,7 @@ The API's design uses Google's protocol buffer serialization format version `3.1
 ```c++
 #include "idpass.h"
 #include "proto/api/api.pb.h"
+#include "proto/idpasslite/idpasslite.pb.h"
 
 void initialize_snippet() 
 {
