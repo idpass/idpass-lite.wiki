@@ -33,6 +33,8 @@
 
 ## Classes
 
+- [`api::byteArray`](#apibytearray)
+- [`api::byteArrays`](#apibytearrays)
 - [`api::Certificates`](#apicertificates)
 - [`api::Ident`](#apiident)
 - [`api::Idents`](#apiidents)
@@ -800,6 +802,39 @@ Returns `0` if `pubkey` verifies `signature` of message.
 
 ---
 
+### `api::byteArray`
+
+TODO: Add class description.
+
+**Enums:**
+
+- `Typ`
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`Typ`> `typ`
+- <`bytes`> `val`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `api::byteArrays`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`byteArray[]`> `vals`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
 ### `api::Certificates`
 
 TODO: Add class description.
@@ -808,7 +843,7 @@ TODO: Add class description.
 
 TODO: Add property descriptions.
 
-- <[`idpass::Certificate`](#idpasscertificate)> `cert`
+- <[`idpass::Certificate[]`](#idpasscertificate)> `cert`
 
 **Methods:**
 
@@ -829,8 +864,8 @@ TODO: Add property descriptions.
 - <[`idpass::Date`](#idpassdate)> `dateOfBirth`
 - <`byteArrays`> `photos`
 - <`bytes`> `photo`
-- <[`idpass::Pair`](#idpasspair)> `privExtra`
-- <[`idpass::Pair`](#idpasspair)> `pubExtra`
+- <[`idpass::Pair[]`](#idpasspair)> `privExtra`
+- <[`idpass::Pair[]`](#idpasspair)> `pubExtra`
 - <`string`> `UIN`
 - <`string`> `fullName`
 - <`int32`> `gender` : `1` = Female, `2` = Male, `3` = Diverse
@@ -846,7 +881,7 @@ TODO: Add class description.
 
 **Properties:**
 
-- <[`api::Ident`](#apiident)> `ident`
+- <[`api::Ident[]`](#apiident)> `ident`
 
 **Methods:**
 
@@ -862,7 +897,7 @@ TODO: Add property descriptions.
 
 - <`bytes`> `encryptionKey`
 - <`bytes`> `signatureKey`
-- <`byteArray`> `verificationKeys`
+- <`byteArray[]`> `verificationKeys`
 
 **Methods:**
 
@@ -908,7 +943,7 @@ TODO: Add property descriptions.
 - <[`idpass::Date`](#idpassdate)> `dateOfBirth`
 - <`int32`> `gender`
 - <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`
-- <[`idpass::Pair`](#idpasspair)> `extra`
+- <[`idpass::Pair[]`](#idpasspair)> `extra`
 - <`int64`> `createdAt`
 
 **Methods:**
@@ -953,7 +988,7 @@ TODO: Add class description.
 
 TODO: Add property descriptions.
 
-- <[`idpass::Pair`](#idpasspair)> `pairs`
+- <[`idpass::Pair[]`](#idpasspair)> `pairs`
 
 **Methods:**
 
@@ -987,7 +1022,7 @@ TODO: Add property descriptions.
 - <`bytes`> `encryptedCard`
 - <`bytes`> `signature`
 - <`bytes`> `signerPublicKey`
-- <[`idpass::Certificate`](#idpasscertificate)> `certificates`
+- <[`idpass::Certificate[]`](#idpasscertificate)> `certificates`
 
 **Methods:**
 
@@ -1024,8 +1059,8 @@ Original source: https://github.com/protobuf-net/protobuf-net/blob/main/src/prot
 - <`string`> `administrative_area` : Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture.
 - <`string`> `locality` : Generally refers to the city/town portion of the address. Examples: US city, IT comune, UK post town.
 - <`string`> `sublocality` : Sublocality of the address. For example, this can be neighborhoods, boroughs, districts.
-- <`string`> `address_lines` : Unstructured address lines describing the lower levels of an address.
-- <`string`> `recipients` : The recipient at the address.
+- <`string[]`> `address_lines` : Unstructured address lines describing the lower levels of an address.
+- <`string[]`> `recipients` : The recipient at the address.
 - <`string`> `organization` : The name of the organization at the address.
 
 **Methods:**
