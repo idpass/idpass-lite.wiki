@@ -195,16 +195,14 @@ int idpass_lite_compute_hash(
 
 **Params:**
 
-TODO: Add params description.
-
-- `data`
-- `data_len`
-- `hash`
-- `hash_len`
+- `data`: Any arbitrary blob of data.
+- `data_len`: The data length.
+- `hash`: Stores the computed hash of `data`
+- `hash_len`: Describes the required hash length.
 
 **Return:**
 
-TODO: Add return description.
+Returns 0 when the hash is successfuly computed.
 
 ### `idpass_lite_create_card_with_face`
 
@@ -483,12 +481,10 @@ int idpass_lite_generate_secret_signature_keypair(
 
 **Params:**
 
-TODO: Add params description.
-
-- `pk`
-- `pklen`
-- `sk`
-- `sklen`
+- `pk`: The generated public key.
+- `pklen`: The generated public key length.
+- `sk`: The generated secret key.
+- `sklen`: The generated secret key length.
 
 **Return:**
 
@@ -667,7 +663,14 @@ Returns a 4 bytes length-prefix byte array.
 
 ### `idpass_lite_verify_card_signature`
 
-TODO: Add method description.
+Check if the card's signature verifies to its corresponding public key, and
+that this public key is within the configured trusted keys initialized in the
+library.
+
+If `skipcheckcert` is 0 then in addition to the above check, the card's 
+certificate chain's root anchor is verified to the configured root certificate
+initialized in the library.
+
 
 ```cpp
 int idpass_lite_verify_card_signature(
@@ -680,16 +683,14 @@ int idpass_lite_verify_card_signature(
 
 **Params:**
 
-TODO: Add params description.
-
-- `self`
-- `fullcard`
-- `fullcard_len`
-- `skipcheckcert`
+- `self`: Library instance context.
+- `fullcard`: A serialized byte array of `idpass::IDPassCards`.
+- `fullcard_len`: Byte array length.
+- `skipcheckcert`: Flag (0 or 1) wither to skip checking of card's certificate.
 
 **Return:**
 
-TODO: Add return description.
+Returns 0 if the card is successfully verified.
 
 ### `idpass_lite_verify_card_with_face`
 
