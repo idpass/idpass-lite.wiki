@@ -38,7 +38,7 @@
 - [`api::Idents`](#apiidents)
 - [`api::KeySet`](#apikeyset)
 - [`idpass::CardAccess`](#idpasscardaccess)
-- [`idpass::CardDetails`](#idpasscartdetails)
+- [`idpass::CardDetails`](#idpasscarddetails)
 - [`idpass::Certificate`](#idpasscertificate)
 - [`idpass::Date`](#idpassdate)
 - [`idpass::Dictionary`](#idpassdictionary)
