@@ -121,7 +121,13 @@ Returns `0` on success. The decrypted content is stored in `ecard_buf`.
 
 ### `idpass_lite_compare_face_photo`
 
-TODO: Add method description.
+Computes Euclidean difference between two facial photo images (jpeg or bmp)
+loaded in `face1` and `face2` byte arrays designated by corresponding array lengths
+`face1_len` and `face2_len` respectively. The computed difference is stored in
+the `fdiff` parameter if the function returns 0 which means success. Otherwise,
+the function returns no-zero and nothing is stored in `fdiff` parameter. This error
+happens when either `face1` or `face2` has no recognizable human face detected or
+it has more than one recognizable human faces detected. 
 
 ```cpp
 int idpass_lite_compare_face_photo(
@@ -136,18 +142,16 @@ int idpass_lite_compare_face_photo(
 
 **Params:**
 
-TODO: Add params description.
-
 - `self` : The calling context.
-- `face1`
-- `face1_len`
-- `face2`
-- `face2_len`
-- `fdiff`
+- `face1`: The first facial photo bytes array.
+- `face1_len`: Bytes array length.
+- `face2` : The second facial photo bytes array.
+- `face2_len` : Bytes array length.
+- `fdiff` : Array of floats Euclidean difference of the two faces.
 
 **Return:**
 
-TODO: Add return description
+Returns 0 in Eucledian difference is successfully computed. Otherwise, non-zero.
 
 ### `idpass_lite_compare_face_template`
 
@@ -178,7 +182,7 @@ Returns `0` on success.
 
 ### `idpass_lite_compute_hash`
 
-TODO: Add method description.
+Computes hash of `data`.
 
 ```cpp
 int idpass_lite_compute_hash(
