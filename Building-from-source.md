@@ -1,8 +1,8 @@
-To use the latest version of this library, we can build it from source.
+Prebuilt binaries of the libraries can be downloaded from the [Releases](https://github.com/idpass/idpass-lite/releases) page. To create a custom build, we can build it from source.
 
 ## Dependencies
 
-Be sure to have the following build tools installed before proceeding: 
+Be sure to have the following build tools installed before proceeding:
 
 - [cmake](https://cmake.org/install/)
 - [protobuf](https://grpc.io/docs/protoc-installation/)
