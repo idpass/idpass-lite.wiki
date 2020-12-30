@@ -33,21 +33,21 @@
 
 ## Classes
 
-- `api::Certificates`
-- `api::Ident`
-- `api::Idents`
-- `api::KeySet`
-- `idpass::CardAccess`
-- `idpass::CardDetails`
-- `idpass::Certificate`
-- `idpass::Date`
-- `idpass::Dictionary`
-- `idpass::IDPassCard`
-- `idpass::IDPassCards`
-- `idpass::Pair`
-- `idpass::PostalAddress`
-- `idpass::PublicSignedIDPassCard`
-- `idpass::SignedIDPassCard`
+- [`api::Certificates`](#apicertificates)
+- [`api::Ident`](#apiident)
+- [`api::Idents`](#apiidents)
+- [`api::KeySet`](#apikeyset)
+- [`idpass::CardAccess`](#idpasscardaccess)
+- [`idpass::CardDetails`](#idpasscartdetails)
+- [`idpass::Certificate`](#idpasscertificate)
+- [`idpass::Date`](#idpassdate)
+- [`idpass::Dictionary`](#idpassdictionary)
+- [`idpass::IDPassCard`](#idpassidpasscard)
+- [`idpass::IDPassCards`](#idpassidpasscards)
+- [`idpass::Pair`](#idpasspair)
+- [`idpass::PostalAddress`](#idpasspostaladdress)
+- [`idpass::PublicSignedIDPassCard`](#idpasspublicsignedidpasscard)
+- [`idpass::SignedIDPassCard`](#idpasssignedidpasscard)
 
 ---
 
@@ -792,3 +792,265 @@ int idpass_lite_verify_with_card(
 **Return:**
 
 Returns `0` if `pubkey` verifies `signature` of message.
+
+---
+
+### `api::Certificates`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::Certificate`](#idpasscertificate)> `cert`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `api::Ident`
+
+TODO: Add class description
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`string`> `surName`
+- <`string`> `givenName`
+- <`string`> `placeOfBirth`
+- <`string`> `pin`
+- <[`idpass::Date`](#idpassdate)> `dateOfBirth`
+- <`byteArrays`> `photos`
+- <`bytes`> `photo`
+- <[`idpass::Pair`](#idpasspair)> `privExtra`
+- <[`idpass::Pair`](#idpasspair)> `pubExtra`
+- <`string`> `UIN`
+- <`string`> `fullName`
+- <`int32`> `gender` : `1` = Female, `2` = Male, `3` = Diverse
+- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `api::Idents`
+
+TODO: Add class description.
+
+**Properties:**
+
+- <[`api::Ident`](#apiident)> `ident`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `api::KeySet`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`bytes`> `encryptionKey`
+- <`bytes`> `signatureKey`
+- <`byteArray`> `verificationKeys`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::CardAccess`
+
+TODO: Add class description.
+
+**Enums:**
+
+- `FingerType`
+- `EyeType`
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`FingerType`> `finger`
+- <`bytes`> `fingerprint`
+- <`EyeType`> `eye`
+- <`bytes`> `iris`
+- <`bytes`> `face`
+- <`string`> `pin`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::CardDetails`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`string`> `UIN`
+- <`string`> `fullName`
+- <`string`> `surName`
+- <`string`> `givenName`
+- <`string`> `placeOfBirth`
+- <[`idpass::Date`](#idpassdate)> `dateOfBirth`
+- <`int32`> `gender`
+- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`
+- <[`idpass::Pair`](#idpasspair)> `extra`
+- <`int64`> `createdAt`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::Certificate`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`bytes`> `pubkey`
+- <`bytes`> `issuerkey`
+- <`bytes`> `signature`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::Date`
+
+TODO: Add class description.
+
+**Properties:**
+
+- <`int32`> `year` : Year of date. Must be from `1` to `9999`, or `0` if specifying a date without a year.
+- <`int32`> `month` : Month of year. Must be from `1` to `12`, or `0` if specifying a year without a month and day.
+- <`int32`> `day` : Day of month. Must be from `1` to `31` and valid for the year and month, or `0` if specifying a year by itself or a year and month where the day is not significant.
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::Dictionary`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::Pair`](#idpasspair)> `pairs`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::IDPassCard`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::CardAccess`](#idpasscardaccess)> `access`
+- <[`idpass::CardDetails`](#idpasscarddetails)> `details`
+- <`bytes`> `encryptionKey`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::IDPassCards`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::PublicSignedIDPassCard`](#idpasspublicsignedidpasscard)> `publicCard`
+- <`bytes`> `encryptedCard`
+- <`bytes`> `signature`
+- <`bytes`> `signerPublicKey`
+- <[`idpass::Certificate`](#idpasscertificate)> `certificates`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::Pair`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <`string`> `key`
+- <`string`> `value`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::PostalAddress`
+
+Represents a postal address, e.g. for postal delivery or payments addresses. Given a postal address, a postal service can deliver items to a premise, P.O. Box or similar.
+
+Original source: https://github.com/protobuf-net/protobuf-net/blob/main/src/protogen.site/wwwroot/protoc/google/type/postal_address.proto
+
+**Properties:**
+
+- <`int32`> `revision` : The schema revision of the `PostalAddress`. All new revisions must be backward compatible with old revisions.
+- <`string`> `region_code` : CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See http://cldr.unicode.org/ and http://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland.
+- <`string`> `language_code` : BCP-47 language code of the contents of this address.
+- <`string`> `postal_code` : Postal code of the address.
+- <`string`> `sorting_code` : Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (e.g. "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (e.g. Côte d'Ivoire).
+- <`string`> `administrative_area` : Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture.
+- <`string`> `locality` : Generally refers to the city/town portion of the address. Examples: US city, IT comune, UK post town.
+- <`string`> `sublocality` : Sublocality of the address. For example, this can be neighborhoods, boroughs, districts.
+- <`string`> `address_lines` : Unstructured address lines describing the lower levels of an address.
+- <`string`> `recipients` : The recipient at the address.
+- <`string`> `organization` : The name of the organization at the address.
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::PublicSignedIDPassCard`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::CardDetails`](#idpasscarddetails)> `details`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
+
+### `idpass::SignedIDPassCard`
+
+TODO: Add class description.
+
+**Properties:**
+
+TODO: Add property descriptions.
+
+- <[`idpass::IDPassCard`](#idpassidpasscard)> `card`
+
+**Methods:**
+
+TODO: List methods for this class and their descriptions.
