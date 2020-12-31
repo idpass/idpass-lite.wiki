@@ -982,7 +982,10 @@ Standard protobuf getter/setter methods.
 
 ### `idpass::IDPassCard`
 
-Protobuf data structure that holds the access, details and encryption key.
+Protobuf data structure that holds the access, details and encryption key. 
+The access field provides the access conditions for authentication. The
+details field holds the hidden private details of the owner, and shall 
+only become publicly visible upon authentication.   
 
 **Properties:**
 
