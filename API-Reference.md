@@ -853,8 +853,6 @@ An API level protobuf message used to send/received identity details.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
 - <`string`> `surName`: Identity surname.
 - <`string`> `givenName`: Identity given name.
 - <`string`> `placeOfBirth`: Identity place of birth.
@@ -887,11 +885,9 @@ Standard protobuf getter/setter methods.
 
 ### `api::KeySet`
 
-API level protobuf message to pack and send required cryptographic keys.
+API level protobuf message to pack and send initialization cryptographic keys.
 
 **Properties:**
-
-TODO: Add property descriptions.
 
 - <`bytes`> `encryptionKey`: Symmetric encryption key.
 - <`bytes`> `signatureKey`: Asymmetric signature key pair.
@@ -925,46 +921,44 @@ Standard protobuf getter/setter
 
 ### `idpass::CardDetails`
 
-TODO: Add class description.
+The protobuf data structure that holds the identity fields details.
 
 **Properties:**
 
 TODO: Add property descriptions.
 
-- <`string`> `UIN`
-- <`string`> `fullName`
-- <`string`> `surName`
-- <`string`> `givenName`
-- <`string`> `placeOfBirth`
-- <[`idpass::Date`](#idpassdate)> `dateOfBirth`
-- <`int32`> `gender`
-- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`
-- <[`idpass::Pair[]`](#idpasspair)> `extra`
-- <`int64`> `createdAt`
+- <`string`> `UIN`: MOSIP assigned identifier.
+- <`string`> `fullName`: Identity fullname.
+- <`string`> `surName`: Identity surname.
+- <`string`> `givenName`: Identity given name.
+- <`string`> `placeOfBirth`: Identity place of birth.
+- <[`idpass::Date`](#idpassdate)> `dateOfBirth`: Identity date of birth.
+- <`int32`> `gender`: Identity gender.
+- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`: Identity postal address.
+- <[`idpass::Pair[]`](#idpasspair)> `extra`: Identity extra key/value pieces of information.
+- <`int64`> `createdAt`: Unix epoch seconds timestamp of id generation.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter provided methods.
 
 ### `idpass::Certificate`
 
-TODO: Add class description.
+Protobuf data structure that holds the certificate stamp of generated card.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <`bytes`> `pubkey`
-- <`bytes`> `issuerkey`
-- <`bytes`> `signature`
+- <`bytes`> `pubkey`: Public key
+- <`bytes`> `issuerkey`: Issuer key
+- <`bytes`> `signature`: Digital signature.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter methods.
 
 ### `idpass::Date`
 
-TODO: Add class description.
+Protobuf structure for a date. 
 
 **Properties:**
 
@@ -974,70 +968,67 @@ TODO: Add class description.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter for the fields.
 
 ### `idpass::Dictionary`
 
-TODO: Add class description.
+Protobuf data structure that holds a list of key/value pairs.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <[`idpass::Pair[]`](#idpasspair)> `pairs`
+- <[`idpass::Pair[]`](#idpasspair)> `pairs`: The list of pairs.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter methods.
 
 ### `idpass::IDPassCard`
 
-TODO: Add class description.
+Protobuf data structure that holds the access, details and encryption key.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <[`idpass::CardAccess`](#idpasscardaccess)> `access`
-- <[`idpass::CardDetails`](#idpasscarddetails)> `details`
-- <`bytes`> `encryptionKey`
+- <[`idpass::CardAccess`](#idpasscardaccess)> `access`: See CardAccess description.
+- <[`idpass::CardDetails`](#idpasscarddetails)> `details`: See CardDetails description.
+- <`bytes`> `encryptionKey`: Symmetric encryption key that encrypts the card contents.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter methods.
 
 ### `idpass::IDPassCards`
 
-TODO: Add class description.
+The main protobuf data structure that is returned from the
+API call `create_card_with_face`. It contains the publicly visible,
+the private hidden, signature, signer key and certificates of the
+issue ID.
 
 **Properties:**
 
-TODO: Add property descriptions.
+Standard protobuf getter/setter provided.
 
-- <[`idpass::PublicSignedIDPassCard`](#idpasspublicsignedidpasscard)> `publicCard`
-- <`bytes`> `encryptedCard`
-- <`bytes`> `signature`
-- <`bytes`> `signerPublicKey`
-- <[`idpass::Certificate[]`](#idpasscertificate)> `certificates`
+- <[`idpass::PublicSignedIDPassCard`](#idpasspublicsignedidpasscard)> `publicCard`: The publicly visible details.
+- <`bytes`> `encryptedCard`: The hidden private details.
+- <`bytes`> `signature`: The signature of the card.
+- <`bytes`> `signerPublicKey`: The signing public key of the signature.
+- <[`idpass::Certificate[]`](#idpasscertificate)> `certificates`: List of certificate chain for the signature.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter methods.
 
 ### `idpass::Pair`
 
-TODO: Add class description.
+Protobuf data structure for a key and a value pair.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <`string`> `key`
-- <`string`> `value`
+- <`string`> `key`: The key 
+- <`string`> `value`: The value
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter.
 
 ### `idpass::PostalAddress`
 
@@ -1061,32 +1052,30 @@ Original source: https://github.com/protobuf-net/protobuf-net/blob/main/src/prot
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/settter.
 
 ### `idpass::PublicSignedIDPassCard`
 
-TODO: Add class description.
+An outer envelop of the publicly visible identity details.
 
 **Properties:**
 
-TODO: Add property descriptions.
+Standard protobuf getter/setter.
 
-- <[`idpass::CardDetails`](#idpasscarddetails)> `details`
+- <[`idpass::CardDetails`](#idpasscarddetails)> `details`: See CardDetails.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf provided getter/setter.
 
 ### `idpass::SignedIDPassCard`
 
-TODO: Add class description.
+An unused data structure that has been supercedded by the newer `IDPassCards`.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <[`idpass::IDPassCard`](#idpassidpasscard)> `card`
+- <[`idpass::IDPassCard`](#idpassidpasscard)> `card`: See IDPassCard
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter.
