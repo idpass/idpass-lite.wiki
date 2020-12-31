@@ -804,80 +804,78 @@ Returns `0` if `pubkey` verifies `signature` of message.
 
 ### `api::byteArray`
 
-TODO: Add class description.
+An API level protobuf message used to send/receive any blob as a bytes array
 
 **Enums:**
 
-- `Typ`
+- `Typ`: Descriptor of the bytes array.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <`Typ`> `typ`
-- <`bytes`> `val`
+- <`Typ`> `typ`: Descriptor of the blob.
+- <`bytes`> `val`: The blob as a bytes array.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Getter/setter methods to get/set the blob and its type.
 
 ### `api::byteArrays`
 
-TODO: Add class description.
+A list of blob.
 
 **Properties:**
 
-TODO: Add property descriptions.
+List of blob in `vals`.
 
 - <`byteArray[]`> `vals`
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard getter/setter methods.
 
 ### `api::Certificates`
 
-TODO: Add class description.
+List of certificate.
 
 **Properties:**
 
-TODO: Add property descriptions.
+List of certificate where each certificate has public key, issuer key and signature.
 
 - <[`idpass::Certificate[]`](#idpasscertificate)> `cert`
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard getter/setter to get/set public key, signature and issuer key.
 
 ### `api::Ident`
 
-TODO: Add class description
+An API level protobuf message used to send/received identity details.
 
 **Properties:**
 
 TODO: Add property descriptions.
 
-- <`string`> `surName`
-- <`string`> `givenName`
-- <`string`> `placeOfBirth`
-- <`string`> `pin`
-- <[`idpass::Date`](#idpassdate)> `dateOfBirth`
-- <`byteArrays`> `photos`
-- <`bytes`> `photo`
-- <[`idpass::Pair[]`](#idpasspair)> `privExtra`
-- <[`idpass::Pair[]`](#idpasspair)> `pubExtra`
-- <`string`> `UIN`
-- <`string`> `fullName`
-- <`int32`> `gender` : `1` = Female, `2` = Male, `3` = Diverse
-- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`
+- <`string`> `surName`: Identity surname.
+- <`string`> `givenName`: Identity given name.
+- <`string`> `placeOfBirth`: Identity place of birth.
+- <`string`> `pin`: Identity card's secret pin code.
+- <[`idpass::Date`](#idpassdate)> `dateOfBirth`: Identity birthday.
+- <`byteArrays`> `photos`: Identity's list of facial photos.
+- <`bytes`> `photo`: Identity's main facial photo.
+- <[`idpass::Pair[]`](#idpasspair)> `privExtra`: Identity private information as a key/value pair.
+- <[`idpass::Pair[]`](#idpasspair)> `pubExtra`: Identity public information as a key/value pair.
+- <`string`> `UIN`: Identity UIN identifier.
+- <`string`> `fullName`: Identity full name.
+- <`int32`> `gender` : `1` = Female, `2` = Male, `3` = Diverse: Identity's gender as int.
+- <[`idpass::PostalAddress`](#idpasspostaladdress)> `postalAddress`: Identity postal address.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter to get/set member fields.
 
 ### `api::Idents`
 
-TODO: Add class description.
+API level protobuf message to pack and send list of identities.
 
 **Properties:**
 
@@ -885,27 +883,27 @@ TODO: Add class description.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter methods.
 
 ### `api::KeySet`
 
-TODO: Add class description.
+API level protobuf message to pack and send required cryptographic keys.
 
 **Properties:**
 
 TODO: Add property descriptions.
 
-- <`bytes`> `encryptionKey`
-- <`bytes`> `signatureKey`
-- <`byteArray[]`> `verificationKeys`
+- <`bytes`> `encryptionKey`: Symmetric encryption key.
+- <`bytes`> `signatureKey`: Asymmetric signature key pair.
+- <`byteArray[]`> `verificationKeys`: Trusted list of public signature keys.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard getter/setter to set member fields.
 
 ### `idpass::CardAccess`
 
-TODO: Add class description.
+Data structure that contains biometric captures.
 
 **Enums:**
 
@@ -914,18 +912,16 @@ TODO: Add class description.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
-- <`FingerType`> `finger`
-- <`bytes`> `fingerprint`
-- <`EyeType`> `eye`
-- <`bytes`> `iris`
-- <`bytes`> `face`
-- <`string`> `pin`
+- <`FingerType`> `finger`: One of the 10 finger identifier.
+- <`bytes`> `fingerprint`: Finger print biometric capture result.
+- <`EyeType`> `eye`: Either of left or right eye.
+- <`bytes`> `iris`: Eye biometric capture result.
+- <`bytes`> `face`: Facial dimention biometric capture.
+- <`string`> `pin`: Secret pin code to encrypt information.
 
 **Methods:**
 
-TODO: List methods for this class and their descriptions.
+Standard protobuf getter/setter 
 
 ### `idpass::CardDetails`
 
