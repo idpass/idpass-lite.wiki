@@ -912,7 +912,7 @@ Data structure that contains biometric captures.
 - <`bytes`> `fingerprint`: Finger print biometric capture result.
 - <`EyeType`> `eye`: Either of left or right eye.
 - <`bytes`> `iris`: Eye biometric capture result.
-- <`bytes`> `face`: Facial dimention biometric capture.
+- <`bytes`> `face`: Facial dimension biometric capture.
 - <`string`> `pin`: Secret pin code to encrypt information.
 
 **Methods:**
