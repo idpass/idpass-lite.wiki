@@ -925,8 +925,6 @@ The protobuf data structure that holds the identity fields details.
 
 **Properties:**
 
-TODO: Add property descriptions.
-
 - <`string`> `UIN`: MOSIP assigned identifier.
 - <`string`> `fullName`: Identity fullname.
 - <`string`> `surName`: Identity surname.
