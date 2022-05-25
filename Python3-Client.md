@@ -19,11 +19,11 @@ python3
 import api_pb2
 ```
 
-If the `api.proto` compilation works, then below is an example python snippet that shows how to use **ctypes** to map and call the `idpass_lite_init` function in python. The *ctypes* `find_library` method relies on the `LD_LIBRARY_PATH` environment variable set by:
+If the `api.proto` compilation works, then below is an example python snippet that shows how to use **ctypes** to map and call the `idpass_lite_init` function in python. The *ctypes* `find_library` method relies on the `LD_LIBRARY_PATH` environment variable that points to the location of `libidpasslite.so` library. For example:
 
 ```bash
 cd idpass_lite
-./build.sh release
+./build.sh desktop
 
 export LD_LIBRARY_PATH=`pwd`/build/release/lib/src
 ``` 
