@@ -9,7 +9,7 @@ pip3 install --upgrade protobuf
 
 cd idpass-lite
 mkdir myoutdir
-dependencies/build/desktop/bin/protoc --proto_path=lib/src/proto/ --python_out=build/gen lib/src/proto/api.proto lib/src/proto/idpasslite.proto
+dependencies/build/desktop/bin/protoc --proto_path=myoutdir --python_out=build/gen lib/src/proto/api.proto lib/src/proto/idpasslite.proto
 ```
 A successful `api.proto` compilation should produce `myoutdir/api_pb2.py`. Give it a try first if `api_pb2.py` works by importing it:
 
