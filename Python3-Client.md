@@ -1,16 +1,15 @@
 ### ctypes
 Python2 still works. However, python3 is used in this documentation. 
 
-A python `ctypes` mapping of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to compile `api.proto` first by:
+A python `ctypes` mapping of the `libidpasslite.so` API can be crafted by examining the `idpass.h` header file. We also need to generate python bindings of our `.proto` files by:
 
 ```bash
 pip3 uninstall protobuf python3-protobuf
 pip3 install --upgrade protobuf
 
-cd idpass_lite
-export PATH=`pwd`/dependencies/build/desktop/bin:$PATH
+cd idpass-lite
 mkdir myoutdir
-protoc -I=lib/src/proto/ --python_out=myoutdir/ lib/src/proto/api.proto
+dependencies/build/desktop/bin/protoc --proto_path=lib/src/proto/ --python_out=build/gen lib/src/proto/api.proto lib/src/proto/idpasslite.proto
 ```
 A successful `api.proto` compilation should produce `myoutdir/api_pb2.py`. Give it a try first if `api_pb2.py` works by importing it:
 
